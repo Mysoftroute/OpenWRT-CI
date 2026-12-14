@@ -6,9 +6,21 @@
 rm -rf ./package/luci-theme-vantage
 find ./feeds/luci/ ./feeds/packages/ -maxdepth 4 -type d -iname '*vantage*' -exec rm -rf {} + 2>/dev/null || true
 
-# ---- 集成 MaoFan 主题（从 packages/ 提取四个包到 ./package/） ----
-UPDATE_PACKAGE "maofan" "huladabang/luci-theme-maofan" "main" "pkg" \
-  "luci-theme-maofan luci-app-maofan maofan-data maofan-stun"
+# ---- 集成 MaoFan 主题 ----
+# 注意：克隆到独立的 maofan_src 临时目录，避免与同名包目录冲突
+for PKG in luci-theme-maofan luci-app-maofan maofan-data maofan-stun; do
+  rm -rf "./package/$PKG"
+  find ./feeds/luci/ ./feeds/packages/ -maxdepth 4 -type d -iname "*$PKG*" -exec rm -rf {} + 2>/dev/null || true
+done
+
+rm -rf ./maofan_src
+git clone --depth=1 --single-branch --branch main \
+  https://github.com/huladabang/luci-theme-maofan.git ./maofan_src
+
+for PKG in luci-theme-maofan luci-app-maofan maofan-data maofan-stun; do
+  cp -rf "./maofan_src/packages/$PKG" "./package/$PKG" || exit 1
+done
+rm -rf ./maofan_src
 
 # ---- 将 MaoFan 设为默认主题（首次启动写入 UCI） ----
 mkdir -p ./package/base-files/files/etc/uci-defaults
