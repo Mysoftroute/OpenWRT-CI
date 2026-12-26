@@ -33,10 +33,10 @@ jobs:
       WRT_CONFIG: ${{matrix.CONFIG}}
       WRT_THEME: maofan
       WRT_NAME: AX5
-      WRT_SSID: OWRT
-      WRT_WORD: 12345678
+      WRT_SSID: 已禁用
+      WRT_WORD: 已禁用
       WRT_IP: 192.168.10.1
-      WRT_PW: 无
+      WRT_PW: password007
       WRT_REPO: https://github.com/${{matrix.SOURCE}}.git
       WRT_BRANCH: ${{matrix.BRANCH}}
       WRT_SOURCE: ${{matrix.SOURCE}}

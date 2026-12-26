@@ -1,6 +1,13 @@
 #!/bin/bash
-# 私有扩展脚本：Link NN6000 v2 固件定制
+# 私有扩展脚本入口
 # 由 Scripts/Packages.sh 末尾 source，工作目录为 OpenWrt 源码根目录
+
+if [ "${WRT_NAME:-}" = "AX5" ]; then
+	source "$GITHUB_WORKSPACE/Scripts/PRIVATE-AX5.sh"
+	return 0
+fi
+
+# 以下为 Link NN6000 v2 固件定制
 
 # ---- 移除 Vantage 主题源码，确保不参与编译 ----
 rm -rf ./package/luci-theme-vantage

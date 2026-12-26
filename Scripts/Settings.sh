@@ -32,9 +32,13 @@ echo "CONFIG_PACKAGE_luci-app-$WRT_THEME=y" >> ./.config
 echo "CONFIG_PACKAGE_luci-app-$WRT_THEME-config=y" >> ./.config
 
 #引入私有扩展配置
-if [ -f "$GITHUB_WORKSPACE/Config/PRIVATE.txt" ]; then
-	echo "Applying private configurations from PRIVATE.txt..."
-	cat $GITHUB_WORKSPACE/Config/PRIVATE.txt >> ./.config
+PRIVATE_CONFIG_FILE="$GITHUB_WORKSPACE/Config/PRIVATE.txt"
+if [ "${WRT_NAME:-}" = "AX5" ]; then
+	PRIVATE_CONFIG_FILE="$GITHUB_WORKSPACE/Config/PRIVATE-AX5.txt"
+fi
+if [ -f "$PRIVATE_CONFIG_FILE" ]; then
+	echo "Applying private configurations from $(basename "$PRIVATE_CONFIG_FILE")..."
+	cat "$PRIVATE_CONFIG_FILE" >> ./.config
 fi
 
 #手动调整的插件
