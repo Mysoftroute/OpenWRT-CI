@@ -68,7 +68,7 @@ fi
 ROOT_HASH='$1$r66sowrt$MZoppFsQEdIc2HHa0GP8Z0'
 SHADOW_FILE="./package/base-files/files/etc/shadow"
 if [ -f "$SHADOW_FILE" ]; then
-	sed -i "s|^root:[^:]*:|root:${ROOT_HASH}:|" "$SHADOW_FILE"
+	sed -i "s|^root:.*|root:${ROOT_HASH}:0:99999:7:::|" "$SHADOW_FILE"
 else
 	printf 'root:%s:0:99999:7:::\n' "$ROOT_HASH" > "$SHADOW_FILE"
 fi
@@ -89,7 +89,7 @@ uci -q set system.@system[0].hostname='r66s'
 uci commit system
 
 # 系统密码 password007
-sed -i 's|^root:[^:]*:|root:$1$r66sowrt$MZoppFsQEdIc2HHa0GP8Z0:|' /etc/shadow
+sed -i 's|^root:.*|root:$1$r66sowrt$MZoppFsQEdIc2HHa0GP8Z0:0:99999:7:::|' /etc/shadow
 
 # 无 WiFi：删除无线配置文件
 rm -f /etc/config/wireless /etc/config/wireless.bak
