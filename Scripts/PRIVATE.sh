@@ -7,6 +7,11 @@ if [ "${WRT_NAME:-}" = "AX5" ]; then
 	return 0
 fi
 
+if [ "${WRT_NAME:-}" = "r66s" ]; then
+	source "$GITHUB_WORKSPACE/Scripts/PRIVATE-R66S.sh"
+	return 0
+fi
+
 # 以下为 Link NN6000 v2 固件定制
 
 # ---- 移除 Vantage 主题源码，确保不参与编译 ----

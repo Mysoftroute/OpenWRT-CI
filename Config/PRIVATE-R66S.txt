@@ -1,0 +1,83 @@
+# ===== 电犀牛 r66s 无 WiFi 固件定制配置（追加在 .config 末尾，优先级最高） =====
+
+# ---- 目标设备：仅保留 lunzn_fastrhino-r66s ----
+CONFIG_TARGET_rockchip=y
+CONFIG_TARGET_rockchip_armv8=y
+CONFIG_TARGET_DEVICE_rockchip_armv8_DEVICE_lunzn_fastrhino-r66s=y
+CONFIG_TARGET_MULTI_PROFILE=n
+CONFIG_TARGET_PER_DEVICE_ROOTFS=n
+CONFIG_TARGET_ROOTFS_INITRAMFS=n
+
+# ---- 彻底禁用全部 WiFi 驱动 / 固件 / 工具 / 协议 / 主机apd ----
+CONFIG_PACKAGE_kmod-mac80211=n
+CONFIG_PACKAGE_kmod-cfg80211=n
+CONFIG_PACKAGE_kmod-mt7915e=n
+CONFIG_PACKAGE_kmod-mt7921e=n
+CONFIG_PACKAGE_kmod-mt7925e=n
+CONFIG_PACKAGE_kmod-mt7921-common=n
+CONFIG_PACKAGE_kmod-mt792x-common=n
+CONFIG_PACKAGE_kmod-mt7915-firmware=n
+CONFIG_PACKAGE_kmod-mt7916-firmware=n
+CONFIG_PACKAGE_kmod-mt7921-firmware=n
+CONFIG_PACKAGE_kmod-mt7922-firmware=n
+CONFIG_PACKAGE_kmod-mt7925-firmware=n
+CONFIG_PACKAGE_kmod-ath=n
+CONFIG_PACKAGE_kmod-ath10k=n
+CONFIG_PACKAGE_kmod-ath11k=n
+CONFIG_PACKAGE_kmod-ath11k-ahb=n
+CONFIG_PACKAGE_kmod-ath11k-pci=n
+CONFIG_PACKAGE_kmod-ath12k=n
+CONFIG_PACKAGE_kmod-rtl8xxxu=n
+CONFIG_PACKAGE_kmod-rtl8812au-ct=n
+CONFIG_PACKAGE_ath10k-firmware-qca9887=n
+CONFIG_PACKAGE_ath10k-firmware-qca9888=n
+CONFIG_PACKAGE_ath10k-firmware-qca9984=n
+CONFIG_PACKAGE_ath11k-firmware-ipq6018=n
+CONFIG_PACKAGE_ath11k-firmware-qcn9074=n
+CONFIG_PACKAGE_wpad-openssl=n
+CONFIG_PACKAGE_wpad-basic=n
+CONFIG_PACKAGE_wpad-basic-mbedtls=n
+CONFIG_PACKAGE_wpad-mini=n
+CONFIG_PACKAGE_hostapd-common=n
+CONFIG_PACKAGE_wireless-regdb=n
+CONFIG_PACKAGE_wifi-scripts=n
+CONFIG_PACKAGE_iw=n
+CONFIG_PACKAGE_iwinfo=n
+# rpcd-mod-iwinfo 为 LuCI 基础模块的只读信息依赖，不含任何 WiFi 驱动或启用逻辑
+CONFIG_PACKAGE_rpcd-mod-iwinfo=y
+CONFIG_PACKAGE_luci-proto-wifi=n
+CONFIG_PACKAGE_luci-app-wifischedule=n
+
+# ---- 删除指定插件与主题 ----
+CONFIG_PACKAGE_luci-app-gecoosac=n
+CONFIG_PACKAGE_luci-app-homeproxy=n
+CONFIG_PACKAGE_luci-app-natmapt=n
+CONFIG_PACKAGE_luci-app-samba4=n
+CONFIG_PACKAGE_luci-app-vantage=n
+CONFIG_PACKAGE_luci-app-vantage-config=n
+CONFIG_PACKAGE_luci-app-wolultra=n
+CONFIG_PACKAGE_luci-theme-vantage=n
+CONFIG_PACKAGE_kmod-fs-ksmbd=n
+
+# ---- MaoFan 主题全家桶（默认主题设置见 99_r66s-defaults） ----
+CONFIG_PACKAGE_luci-theme-maofan=y
+CONFIG_PACKAGE_luci-app-maofan=y
+CONFIG_PACKAGE_maofan-data=y
+CONFIG_PACKAGE_maofan-stun=y
+CONFIG_PACKAGE_nlbwmon=y
+
+# ---- 新增 CPU 频率插件 ----
+CONFIG_PACKAGE_cpufreq=y
+CONFIG_PACKAGE_luci-app-cpufreq=y
+
+# ---- LuCI 基础组件 ----
+CONFIG_PACKAGE_luci=y
+CONFIG_PACKAGE_luci-base=y
+CONFIG_PACKAGE_luci-compat=y
+CONFIG_PACKAGE_luci-lib-base=y
+CONFIG_PACKAGE_luci-lua-runtime=y
+CONFIG_PACKAGE_luci-mod-status=y
+CONFIG_PACKAGE_luci-mod-system=y
+CONFIG_PACKAGE_luci-mod-network=y
+CONFIG_PACKAGE_luci-mod-admin-full=y
+CONFIG_LUCI_LANG_zh_Hans=y
